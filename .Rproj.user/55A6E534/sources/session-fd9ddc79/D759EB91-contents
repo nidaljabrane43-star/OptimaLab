@@ -1,0 +1,133 @@
+
+# Chargement des packages
+
+library(reticulate)
+library(plotly)
+library(dplyr)
+
+# Importation des resultats
+
+resultats <- read.csv("results/benchmark.csv")
+
+resume <- read.csv("results/resume.csv")
+
+convergence <- read.csv("results/convergence.csv")
+
+# Verification des resultats
+
+stopifnot(nrow(resultats) == 27)
+
+stopifnot(nrow(resume) == 9)
+
+View(resultats)
+
+View(resume)
+
+print("Importation reussie")
+
+graph_temps <- plot_ly(
+  resume,
+  x = ~taille,
+  y = ~temps_moyen_ms,
+  color = ~algorithme,
+  type = "bar"
+) |>
+  layout(
+    title = "Comparaison des temps d'execution",
+    barmode = "group",
+    xaxis = list(
+      title = "Taille du dataset",
+      type = "category"
+    ),
+    yaxis = list(
+      title = "Temps moyen (ms)"
+    )
+  )
+
+graph_temps
+
+graph_cout <- plot_ly(
+  resume,
+  x = ~taille,
+  y = ~cout_moyen,
+  color = ~algorithme,
+  type = "bar"
+) |>
+  layout(
+    title = "Comparaison de la qualite des solutions",
+    barmode = "group",
+    xaxis = list(
+      title = "Taille du dataset",
+      type = "category"
+    ),
+    yaxis = list(
+      title = "Cout total moyen"
+    )
+  )
+
+graph_cout
+
+graph_memoire <- plot_ly(
+  resume,
+  x = ~taille,
+  y = ~memoire_moyenne_ko,
+  color = ~algorithme,
+  type = "bar"
+) |>
+  layout(
+    title = "Comparaison de la memoire tracee",
+    barmode = "group",
+    xaxis = list(
+      title = "Taille du dataset",
+      type = "category"
+    ),
+    yaxis = list(
+      title = "Memoire tracee moyenne (Ko)"
+    )
+  )
+
+graph_memoire
+
+graph_ecart <- plot_ly(
+  resume,
+  x = ~taille,
+  y = ~ecart_moyen_pct,
+  color = ~algorithme,
+  type = "bar"
+) |>
+  layout(
+    title = "Ecart par rapport a la solution optimale",
+    barmode = "group",
+    xaxis = list(
+      title = "Taille du dataset",
+      type = "category"
+    ),
+    yaxis = list(
+      title = "Ecart moyen (%)"
+    )
+  )
+
+graph_ecart
+
+conv_petit <- convergence |>
+  filter(dataset == "petit")
+
+graph_convergence <- plot_ly(
+  conv_petit,
+  x = ~iteration,
+  y = ~cout,
+  color = ~factor(repetition),
+  type = "scatter",
+  mode = "lines"
+) |>
+  layout(
+    title = "Convergence du recuit simule",
+    xaxis = list(title = "Iterations"),
+    yaxis = list(title = "Meilleur cout"),
+    legend = list(
+      title = list(text = "Repetition")
+    )
+  )
+
+graph_convergence
+
