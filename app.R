@@ -10,8 +10,18 @@ library(dplyr)
 # 1. CONNEXION AVEC PYTHON
 # ==========================================
 
-use_python(
-  normalizePath(".venv/Scripts/python.exe"),
+python_path <- Sys.getenv("RETICULATE_PYTHON")
+
+if (python_path == "") {
+  if (.Platform$OS.type == "windows") {
+    python_path <- ".venv/Scripts/python.exe"
+  } else {
+    python_path <- ".venv/bin/python"
+  }
+}
+
+reticulate::use_python(
+  normalizePath(python_path),
   required = TRUE
 )
 
