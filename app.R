@@ -230,9 +230,31 @@ ui <- page_navbar(
       uiOutput("kpi_monitoring"),
       
       DTOutput("table_monitoring")
+    ),
+    
+    card(
+      card_header("Historique des expériences"),
+      
+      p("Suivi et sauvegarde des simulations réalisées."),
+      
+      actionButton(
+        "save_experience",
+        "Enregistrer les résultats",
+        icon = icon("save")
+      ),
+      
+      br(),
+      
+      DTOutput("historique_experiences"),
+      
+      br(),
+      
+      downloadButton(
+        "export_historique",
+        "Exporter l'historique CSV"
+      )
     )
   ),
-  
   nav_panel(
     "Accueil",
     icon = icon("house"),
@@ -686,6 +708,75 @@ ui <- page_navbar(
 # ==========================================
 
 server <- function(input, output, session) {
+  historique <- reactiveVal(data.frame())
+  compteur_exp <- reactiveVal(0L)
+  
+  observeEvent(input$save_experience, {
+    
+    d <- as.data.frame(resultats())
+    req(nrow(d) > 0)
+    
+    numero <- compteur_exp() + 1L
+    compteur_exp(numero)
+    
+    d$experience <- paste0("EXP-", numero)
+    
+    d$date_experience <- format(
+      Sys.time(),
+      "%d/%m/%Y %H:%M:%S"
+    )
+    
+    historique(
+      dplyr::bind_rows(historique(), d)
+    )
+    
+    showNotification(
+      "Experience enregistree avec succes !",
+      type = "message"
+    )
+  })
+  output$historique_experiences <- renderDT({
+    
+    h <- historique()
+    req(nrow(h) > 0)
+    
+    tableau <- h |>
+      group_by(experience, date_experience) |>
+      summarise(
+        Executions = n(),
+        .groups = "drop"
+      )
+    
+    datatable(
+      tableau,
+      rownames = FALSE,
+      colnames = c(
+        "Experience",
+        "Date",
+        "Nombre d'executions"
+      ),
+      options = list(
+        dom = "t",
+        pageLength = 10
+      )
+    )
+  })
+  
+  output$export_historique <- downloadHandler(
+    
+    filename = function() {
+      paste0("historique_experiences_",
+             Sys.Date(), ".csv")
+    },
+    
+    content = function(file) {
+      write.csv(
+        historique(),
+        file,
+        row.names = FALSE
+      )
+    }
+  )
   output$kpi_monitoring <- renderUI({
     
     d <- resultats()
