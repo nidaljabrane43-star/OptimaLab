@@ -2688,197 +2688,8 @@
     ".gitignore": {
       "checksum": "10e5e40fd95050f636fa3c0d216ef12a"
     },
-    ".Rproj.user/55A6E534/pcs/files-pane.pper": {
-      "checksum": "29b5a339d4d00f8328c08650723bf0f4"
-    },
-    ".Rproj.user/55A6E534/pcs/source-pane.pper": {
-      "checksum": "ff7c16666b973a260ff795f62e1d8439"
-    },
-    ".Rproj.user/55A6E534/pcs/windowlayoutstate.pper": {
-      "checksum": "c9cb0347b75b344e32208af046687bcb"
-    },
-    ".Rproj.user/55A6E534/pcs/workbench-pane.pper": {
-      "checksum": "d850f895da34832f192b608be7ab38b9"
-    },
-    ".Rproj.user/55A6E534/rmd-outputs": {
-      "checksum": "cc9067c2ee470dc248b14b194209a34e"
-    },
-    ".Rproj.user/55A6E534/saved_source_markers": {
-      "checksum": "03848550b5519652cec02c7edb2ca8a4"
-    },
-    ".Rproj.user/55A6E534/sources/prop/0E34451C": {
-      "checksum": "3a6699f7962bfbdab3af5a45cbff08fc"
-    },
-    ".Rproj.user/55A6E534/sources/prop/256640A3": {
-      "checksum": "636b206de6696b1115b4d31b86637340"
-    },
-    ".Rproj.user/55A6E534/sources/prop/485883DF": {
-      "checksum": "378dc7e854e173fa3866bb6a0b84f15b"
-    },
-    ".Rproj.user/55A6E534/sources/prop/50391D75": {
-      "checksum": "79eb7cdd49ce4b34408876b53eb37ce9"
-    },
-    ".Rproj.user/55A6E534/sources/prop/6521B8FC": {
-      "checksum": "b9ccc1cb8fe566f851850da32c117be4"
-    },
-    ".Rproj.user/55A6E534/sources/prop/7E911FFE": {
-      "checksum": "22b3629a0e6df517613b7fd81f3ce328"
-    },
-    ".Rproj.user/55A6E534/sources/prop/83B10818": {
-      "checksum": "cc8fbea2bfa76b7d1895fc569f6a7b0c"
-    },
-    ".Rproj.user/55A6E534/sources/prop/85D3086E": {
-      "checksum": "b9cd73579f8b03bd2c16d493ab605c0a"
-    },
-    ".Rproj.user/55A6E534/sources/prop/896254F1": {
-      "checksum": "620a0b0c19e6e4fbdd5201ab6c0e2f17"
-    },
-    ".Rproj.user/55A6E534/sources/prop/A3BFDB11": {
-      "checksum": "adb51a11af4031a25c05ce87ce214f1f"
-    },
-    ".Rproj.user/55A6E534/sources/prop/C51EC653": {
-      "checksum": "f1ecec6f750721a04fdc00cd77633045"
-    },
-    ".Rproj.user/55A6E534/sources/prop/D2A44537": {
-      "checksum": "e4648233ad910db347d1a44b9b70796e"
-    },
-    ".Rproj.user/55A6E534/sources/prop/EDF4F6A5": {
-      "checksum": "de3a75166a5e90b36e93ec94e0b48b9c"
-    },
-    ".Rproj.user/55A6E534/sources/prop/INDEX": {
-      "checksum": "7d2fc111170341cc3cf52fb5854c602b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/0B869B00": {
-      "checksum": "dc1f55c08a4cbadb3b969933184ea6df"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/0B869B00-contents": {
-      "checksum": "ebf18c8ee8c3b6606e4025c9aea2a093"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/1D0ECCC4": {
-      "checksum": "1d1ff268d4776d85af1ce61a6028d430"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/1D0ECCC4-contents": {
-      "checksum": "f455917bee60ea42211961d63a13f301"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/2006CE3F": {
-      "checksum": "b0f5c78ccc55a9042c24f0c28d54f454"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/2006CE3F-contents": {
-      "checksum": "082e20dde0cbc338288992fa8194070b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/46C8E081": {
-      "checksum": "e093b9e6d3ad443d9e271073f57e3810"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/46C8E081-contents": {
-      "checksum": "7a94498666d5745e1ef12aba77483eae"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/4C9C2969": {
-      "checksum": "65fd9288f8b6f50d4c9f0a8ed94b6c87"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/4C9C2969-contents": {
-      "checksum": "37b5b7917788b456f88ecaf44a2304e0"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/59E8B1C1": {
-      "checksum": "202b7cec150fcb5d26efffa67ad29e84"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/59E8B1C1-contents": {
-      "checksum": "627406452d603112aca658ef05d7d3af"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/5EAC85B6": {
-      "checksum": "d831486986f386938e6dc2b6d323b1f4"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/5EAC85B6-contents": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/9222D0CF": {
-      "checksum": "d01dea0bd9c8aafe750c4032b554b300"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/9222D0CF-contents": {
-      "checksum": "1020cd980bc85f420be59be3822c68b3"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/942698F5": {
-      "checksum": "d2afe00ade0420fb6814f87780854611"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/942698F5-contents": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/951C5AA1": {
-      "checksum": "d5d90826802c9c462bafbfe66395f653"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/951C5AA1-contents": {
-      "checksum": "bd556b423e34103abb92b6b32c57d563"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/B8E3ECF2": {
-      "checksum": "a650c9ee8947be8bc24656b0942da2f5"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/B8E3ECF2-contents": {
-      "checksum": "e54c31b1e427b1eb898206539721d463"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/C9EA3155": {
-      "checksum": "515dec3038a93d96435681078a486f04"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/C9EA3155-contents": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/D15CBB02": {
-      "checksum": "ac868f55fe016e9d1897542bb877c8a1"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/D15CBB02-contents": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/D759EB91": {
-      "checksum": "4cffc4d151a606909f0512fec55984b5"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/D759EB91-contents": {
-      "checksum": "97bd64b7bb4d83ec77efa765d1d2e34b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/DE3777F6": {
-      "checksum": "bc23ad18997d8060e5cc4477d9a40b41"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/DE3777F6-contents": {
-      "checksum": "d772ca8d3d67fbf6a80cd8b251425c6b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/ED05F4F5": {
-      "checksum": "1b99828de8f3ceecdce2a7b3cc54d95b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/ED05F4F5-contents": {
-      "checksum": "e01d668cdab92edffe1bf3a3a1902d49"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/F469E57B": {
-      "checksum": "800b8c97c8f1cb18ee7a783eeacbf89b"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/F469E57B-contents": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/sources/session-fd9ddc79/lock_file": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/55A6E534/viewer-cache/187F8042.Rdata": {
-      "checksum": "38faaba8d56ebcbf88885b8bc020b3bc"
-    },
-    ".Rproj.user/55A6E534/viewer-cache/4733C247.Rdata": {
-      "checksum": "80335a1e50b17d02f72f78cc4fc56e6b"
-    },
-    ".Rproj.user/55A6E534/viewer-cache/8FDF79AA.Rdata": {
-      "checksum": "c82eb9e70d7d21c006e88b16c79fd56b"
-    },
-    ".Rproj.user/55A6E534/viewer-cache/BA623F1D.Rdata": {
-      "checksum": "f8c48ff2ee720c05aef90627ad21df11"
-    },
-    ".Rproj.user/55A6E534/viewer-cache/C2EA18EE.Rdata": {
-      "checksum": "417dc0b1927e37fba0b82c2100396bfb"
-    },
-    ".Rproj.user/shared/notebooks/lock_file": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/shared/notebooks/patch-chunk-names": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    ".Rproj.user/shared/notebooks/paths": {
-      "checksum": "e1e5fe3082d1fdb69ac56935413baa10"
-    },
     "app.R": {
-      "checksum": "b7c7dfd6d98e4a446a1d5f1976b1fae4"
+      "checksum": "0b9f9bec75c8d1f191ebc1d49784cff9"
     },
     "data/grand.csv": {
       "checksum": "44e0f4b0263b525962e81e69f2efb30e"
@@ -2920,13 +2731,13 @@
       "checksum": "07166d9b41555d04fdeef5f30a0dca7f"
     },
     "results/benchmark.csv": {
-      "checksum": "c8dc2f98d50695bcc93741b00eb24ddf"
+      "checksum": "a7829628b00d09624d6cdf8b161b5621"
     },
     "results/convergence.csv": {
       "checksum": "631103d1616e873a8f0c3bc75f57da58"
     },
     "results/resume.csv": {
-      "checksum": "7f09c1ff7a9c0a05faf414c59c0d8fac"
+      "checksum": "0acd7eccab3dc0136365faabbb50665a"
     },
     "tests/test_algorithms.py": {
       "checksum": "c68980cae1d46affddf721ee67ce2360"

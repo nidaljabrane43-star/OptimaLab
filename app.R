@@ -370,6 +370,164 @@ ui <- page_navbar(
   # PAGE ANALYSE AVANCEE
   # ========================================
   nav_panel(
+    "Comparaison finale",
+    icon = icon("trophy"),
+    
+    h2("Comparaison finale des algorithmes"),
+    
+    card(
+      card_header("Comparaison des coûts"),
+      
+      p("Comparaison des trois algorithmes selon le coût.
+      En cas d'égalité, le plus rapide est sélectionné."),
+      
+      DTOutput("comparaison_finale")
+    ),
+    
+    card(
+      card_header("Meilleur algorithme selon chaque critère"),
+      
+      p("Identification de la meilleure méthode pour
+      chaque dataset selon la qualité, la rapidité
+      et la mémoire."),
+      
+      DTOutput("comparaison_multicritere")
+    ),
+    card(
+      card_header("Analyse statistique comparative"),
+      
+      selectInput(
+        "mesure_statistique",
+        "Indicateur à analyser",
+        choices = c(
+          "Coût total" = "cout",
+          "Temps d'exécution (ms)" = "temps",
+          "Mémoire tracée (Ko)" = "memoire",
+          "Écart d'optimalité (%)" = "ecart"
+        )
+      ),
+      
+      DTOutput("tableau_statistique_final"),
+      
+      p(
+        class = "text-muted",
+        "Statistiques calculées sur les répétitions du benchmark.
+    Les intervalles de confiance restent exploratoires
+    lorsque le nombre de répétitions est faible."
+      )
+    )
+  ),
+  nav_panel(
+    "Modélisation",
+    icon = icon("calculator"),
+    
+    h2("Modélisation mathématique"),
+    
+    card(
+      card_header("Définition du problème"),
+      
+      p("Le problème consiste à affecter n employés à n tâches
+      tout en minimisant le coût total des affectations."),
+      
+      tags$ul(
+        tags$li("i : indice de l'employé"),
+        tags$li("j : indice de la tâche"),
+        tags$li("cij : coût d'affectation"),
+        tags$li("xij : variable de décision binaire")
+      )
+    ),
+    
+    card(
+      card_header("Fonction objectif"),
+      
+      withMathJax(
+        p("$$\\min Z =
+        \\sum_{i=1}^{n}\\sum_{j=1}^{n}
+        c_{ij}x_{ij}$$")
+      ),
+      
+      p("Minimiser le coût total des affectations.")
+    ),
+    
+    card(
+      card_header("Contraintes mathématiques"),
+      
+      withMathJax(
+        
+        h4("Contrainte 1 : une tâche par employé"),
+        
+        p("$$\\sum_{j=1}^{n}x_{ij}=1,
+        \\quad \\forall i$$"),
+        
+        hr(),
+        
+        h4("Contrainte 2 : un employé par tâche"),
+        
+        p("$$\\sum_{i=1}^{n}x_{ij}=1,
+        \\quad \\forall j$$"),
+        
+        hr(),
+        
+        h4("Contrainte 3 : variables binaires"),
+        
+        p("$$x_{ij}\\in\\{0,1\\}$$")
+      )
+    )
+  ),
+  nav_panel(
+    "Solution optimale",
+    icon = icon("bullseye"),
+    
+    h2("Résolution optimale du problème"),
+    
+    card(
+      card_header("Configuration"),
+      
+      selectInput(
+        "dataset_optimal",
+        "Choisir le jeu de données",
+        choices = c(
+          "Petit - 10 employés" = "petit",
+          "Moyen - 100 employés" = "moyen",
+          "Grand - 500 employés" = "grand"
+        )
+      ),
+      
+      actionButton(
+        "calcul_optimal",
+        "Calculer la solution optimale",
+        icon = icon("play"),
+        class = "btn-primary"
+      )
+    ),
+    
+    uiOutput("indicateurs_optimaux"),
+    
+    card(
+      card_header("Tableau des affectations optimales"),
+      DTOutput("table_optimal")
+    ),
+    
+    card(
+      card_header("Matrice de décision binaire"),
+      p("1 : affectation sélectionnée | 0 : non sélectionnée"),
+      DTOutput("matrice_optimale")
+    ),
+    
+    card(
+      card_header("Vérification des contraintes"),
+      DTOutput("contraintes_optimales")
+    ),
+    
+    card(
+      card_header("Exportation"),
+      downloadButton(
+        "export_optimal",
+        "Télécharger la solution optimale"
+      )
+    )
+  ),
+  nav_panel(
     "Analyse avancée",
     icon = icon("brain"),
     
@@ -437,8 +595,488 @@ ui <- page_navbar(
 # 3. SERVEUR SHINY
 # ==========================================
 
+
 server <- function(input, output, session) {
+  output$tableau_statistique_final <- renderDT({
+    
+    d <- resultats()
+    
+    colonne_cout <- intersect(
+      c("cout", "cout_total"),
+      names(d)
+    )
+    
+    colonne <- switch(
+      input$mesure_statistique,
+      
+      "cout" = if (length(colonne_cout) > 0)
+        colonne_cout[1] else NA_character_,
+      
+      "temps" = "temps_ms",
+      
+      "memoire" = "memoire_ko",
+      
+      "ecart" = "ecart_pct"
+    )
+    
+    validate(
+      need(
+        colonne %in% names(d),
+        "Indicateur indisponible."
+      )
+    )
+    
+    d$mesure <- as.numeric(d[[colonne]])
+    
+    if ("solution_valide" %in% names(d)) {
+      
+      d <- d[
+        tolower(as.character(d$solution_valide))
+        %in% c("true", "1", "vrai"),
+      ]
+    }
+    
+    statistiques <- d |>
+      
+      filter(is.finite(mesure)) |>
+      
+      group_by(dataset, algorithme) |>
+      
+      summarise(
+        
+        Repetitions = n(),
+        
+        Moyenne = mean(mesure),
+        
+        Ecart_type = sd(mesure),
+        
+        Minimum = min(mesure),
+        
+        Maximum = max(mesure),
+        
+        .groups = "drop"
+      ) |>
+      
+      mutate(
+        
+        Marge = ifelse(
+          Repetitions > 1,
+          
+          qt(0.975, df = pmax(Repetitions - 1, 1)) *
+            Ecart_type / sqrt(Repetitions),
+          
+          NA_real_
+        ),
+        
+        IC95 = ifelse(
+          Repetitions > 1,
+          
+          sprintf(
+            "[%.3f ; %.3f]",
+            Moyenne - Marge,
+            Moyenne + Marge
+          ),
+          
+          "Non calculable"
+        ),
+        
+        dataset = factor(
+          dataset,
+          levels = c("petit", "moyen", "grand")
+        )
+      ) |>
+      
+      arrange(dataset, algorithme) |>
+      
+      select(
+        dataset,
+        algorithme,
+        Repetitions,
+        Moyenne,
+        Ecart_type,
+        Minimum,
+        Maximum,
+        IC95
+      )
+    
+    datatable(
+      
+      statistiques,
+      
+      rownames = FALSE,
+      
+      options = list(
+        pageLength = 9,
+        scrollX = TRUE,
+        dom = "t"
+      ),
+      
+      colnames = c(
+        "Dataset",
+        "Algorithme",
+        "N",
+        "Moyenne",
+        "Écart-type",
+        "Min",
+        "Max",
+        "IC à 95 %"
+      )
+      
+    ) |>
+      formatRound(
+        columns = c(4, 5, 6, 7),
+        digits = 3
+      )
+  })
+  output$comparaison_multicritere <- renderDT({
+    
+    d <- resume()
+    
+    meilleur <- function(valeurs, algorithmes) {
+      
+      minimum <- min(valeurs)
+      
+      paste(
+        algorithmes[near(valeurs, minimum)],
+        collapse = " / "
+      )
+    }
+    
+    resultat <- d |>
+      group_by(dataset) |>
+      filter(
+        n_distinct(algorithme) == 3,
+        all(is.finite(cout_moyen)),
+        all(is.finite(temps_moyen_ms)),
+        all(is.finite(memoire_moyenne_ko))
+      ) |>
+      summarise(
+        
+        Qualite = meilleur(
+          cout_moyen,
+          algorithme
+        ),
+        
+        Rapidite = meilleur(
+          temps_moyen_ms,
+          algorithme
+        ),
+        
+        Memoire = meilleur(
+          memoire_moyenne_ko,
+          algorithme
+        ),
+        
+        .groups = "drop"
+      )
+    
+    validate(
+      need(
+        nrow(resultat) > 0,
+        "Lancez le benchmark avec les trois algorithmes."
+      )
+    )
+    
+    datatable(
+      
+      resultat,
+      
+      rownames = FALSE,
+      
+      options = list(
+        dom = "t",
+        scrollX = TRUE
+      ),
+      
+      colnames = c(
+        "Dataset",
+        "Meilleur en qualité",
+        "Meilleur en rapidité",
+        "Meilleur en mémoire"
+      )
+      
+    ) |>
+      formatStyle(
+        "Qualite",
+        backgroundColor = "#065F46",
+        color = "white",
+        fontWeight = "bold"
+      ) |>
+      formatStyle(
+        "Rapidite",
+        backgroundColor = "#1E40AF",
+        color = "white",
+        fontWeight = "bold"
+      ) |>
+      formatStyle(
+        "Memoire",
+        backgroundColor = "#6D28D9",
+        color = "white",
+        fontWeight = "bold"
+      )
+  })
+  output$comparaison_finale <- renderDT({
+    
+    d <- resume()
+    
+    datasets <- c("petit", "moyen", "grand")
+    
+    resultat <- do.call(rbind, lapply(datasets, function(ds) {
+      
+      sous <- d[d$dataset == ds, ]
+      
+      methodes <- c(
+        "Exact",
+        "Glouton",
+        "Recuit simule"
+      )
+      
+      if (!all(methodes %in% sous$algorithme)) {
+        return(data.frame(
+          Dataset = ds,
+          Exact = NA_real_,
+          Glouton = NA_real_,
+          Recuit_simule = NA_real_,
+          Meilleur_algorithme = "Benchmark incomplet"
+        ))
+      }
+      
+      sous <- sous[match(methodes, sous$algorithme), ]
+      
+      classement <- sous[
+        order(
+          sous$cout_moyen,
+          sous$temps_moyen_ms
+        ),
+      ]
+      
+      data.frame(
+        Dataset = ds,
+        Exact = sous$cout_moyen[1],
+        Glouton = sous$cout_moyen[2],
+        Recuit_simule = sous$cout_moyen[3],
+        Meilleur_algorithme = classement$algorithme[1]
+      )
+      
+    }))
+    
+    datatable(
+      
+      resultat,
+      
+      rownames = FALSE,
+      
+      options = list(
+        dom = "t",
+        scrollX = TRUE
+      ),
+      
+      colnames = c(
+        "Dataset",
+        "Méthode exacte",
+        "Glouton",
+        "Recuit simulé",
+        "Meilleur algorithme"
+      )
+      
+    ) |>
+      formatRound(
+        columns = c(2, 3, 4),
+        digits = 2
+      ) |>
+      formatStyle(
+        "Meilleur_algorithme",
+        backgroundColor = "#065F46",
+        color = "white",
+        fontWeight = "bold"
+      )
+    
+  })
+  solution_optimale <- eventReactive(input$calcul_optimal, {
+
+  df <- read.csv(
+    paste0("data/", input$dataset_optimal, ".csv"),
+    row.names = 1
+  )
+
+  couts <- as.matrix(df)
+  n <- nrow(couts)
+
+  solveur <- import_from_path(
+    "exact",
+    path = "python"
+  )
+
+  res <- solveur$methode_exacte(couts)
+
+  affectation <- as.integer(
+    unlist(res$affectation)
+  ) + 1L
+
+  validate(
+    need(
+      identical(sort(affectation), seq_len(n)),
+      "Affectation non valide."
+    )
+  )
+
+  tableau <- data.frame(
+    Employe = rownames(df),
+    Tache = colnames(df)[affectation],
+    Cout = couts[cbind(seq_len(n), affectation)]
+  )
+
+  X <- matrix(0L, nrow = n, ncol = n)
+
+  X[cbind(seq_len(n), affectation)] <- 1L
+
+  rownames(X) <- rownames(df)
+  colnames(X) <- colnames(df)
+
+  cout_total <- sum(couts * X)
+
+  validate(
+    need(
+      isTRUE(all.equal(
+        cout_total,
+        as.numeric(res$cout_total)
+      )),
+      "Erreur dans le calcul du coût total."
+    )
+  )
+
+  list(
+    dataset = input$dataset_optimal,
+    tableau = tableau,
+    matrice = X,
+    cout = cout_total,
+    n = n
+  )
+})
+  output$indicateurs_optimaux <- renderUI({
+    
+    s <- solution_optimale()
+    
+    div(
+      style = paste0(
+        "background:#134E4A;",
+        "padding:20px;",
+        "border-radius:12px;",
+        "margin-bottom:20px;",
+        "color:white;"
+      ),
+      
+      h3("Solution optimale trouvée"),
+      
+      h2(paste("Coût optimal :", s$cout)),
+      
+      p(paste("Nombre d'employés :", s$n)),
+      
+      p(paste(
+        "Affectations valides :",
+        s$n, "/", s$n
+      )),
+      
+      p("Méthode exacte : Jonker-Volgenant")
+    )
+  })
   
+  
+  output$table_optimal <- renderDT({
+    
+    s <- solution_optimale()
+    
+    datatable(
+      s$tableau,
+      rownames = FALSE,
+      options = list(
+        pageLength = 10,
+        scrollX = TRUE
+      )
+    )
+  })
+  
+  
+  output$matrice_optimale <- renderDT({
+    
+    s <- solution_optimale()
+    
+    datatable(
+      as.data.frame(s$matrice),
+      rownames = TRUE,
+      options = list(
+        pageLength = 10,
+        scrollX = TRUE
+      )
+    ) |>
+      formatStyle(
+        colnames(s$matrice),
+        backgroundColor = styleEqual(
+          c(0, 1),
+          c("#1E293B", "#065F46")
+        ),
+        color = "white"
+      )
+  })
+  
+  
+  output$contraintes_optimales <- renderDT({
+    
+    s <- solution_optimale()
+    
+    contraintes <- data.frame(
+      
+      Contrainte = c(
+        "Une tâche par employé",
+        "Un employé par tâche",
+        "Variables binaires"
+      ),
+      
+      Verification = c(
+        all(rowSums(s$matrice) == 1),
+        all(colSums(s$matrice) == 1),
+        all(s$matrice %in% c(0, 1))
+      )
+    )
+    
+    contraintes$Statut <- ifelse(
+      contraintes$Verification,
+      "Respectée",
+      "Non respectée"
+    )
+    
+    datatable(
+      contraintes,
+      rownames = FALSE,
+      options = list(dom = "t")
+    )
+  })
+  
+  
+  output$export_optimal <- downloadHandler(
+    
+    filename = function() {
+      
+      s <- solution_optimale()
+      
+      paste0(
+        "solution_optimale_",
+        s$dataset,
+        ".csv"
+      )
+    },
+    
+    content = function(file) {
+      
+      s <- solution_optimale()
+      
+      write.csv(
+        s$tableau,
+        file,
+        row.names = FALSE
+      )
+    }
+  )
   # Charger les resultats existants
   
   resultats <- reactiveVal(
