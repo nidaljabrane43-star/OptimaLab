@@ -142,6 +142,96 @@ ui <- page_navbar(
   # ========================================
   # PAGE ACCUEIL
   # ========================================
+  nav_panel(
+    "Cloud & MLOps",
+    icon = icon("cloud"),
+    
+    h2("Cloud Computing et MLOps"),
+    
+    layout_columns(
+      
+      card(
+        card_header("Versionnement"),
+        
+        h3("GitHub"),
+        
+        p("Gestion du code source et des versions
+        du projet OptimaLab."),
+        
+        tags$a(
+          href = "https://github.com/nidaljabrane43-star/OptimaLab",
+          target = "_blank",
+          class = "btn btn-primary",
+          "Ouvrir GitHub"
+        )
+      ),
+      
+      card(
+        card_header("Intégration continue"),
+        
+        h3("GitHub Actions"),
+        
+        tags$img(
+          src = paste0(
+            "https://github.com/",
+            "nidaljabrane43-star/OptimaLab/",
+            "actions/workflows/ci.yml/badge.svg",
+            "?branch=main"
+          ),
+          alt = "Statut du pipeline CI"
+        ),
+        
+        p("Installation des dépendances et
+        tests automatiques des algorithmes."),
+        
+        tags$a(
+          href = "https://github.com/nidaljabrane43-star/OptimaLab/actions",
+          target = "_blank",
+          class = "btn btn-primary",
+          "Voir le pipeline CI"
+        )
+      ),
+      
+      card(
+        card_header("Déploiement Cloud"),
+        
+        h3("Posit Connect Cloud"),
+        
+        p("Hébergement et exécution de
+        l'application R Shiny."),
+        
+        tags$a(
+          href = "https://01a29527-9fab-21e7-4b36-3816e3530e30.share.connect.posit.cloud/",
+          target = "_blank",
+          class = "btn btn-success",
+          "Application publique"
+        )
+      ),
+      
+      col_widths = c(4, 4, 4)
+    ),
+    
+    card(
+      card_header("Architecture CI/CD"),
+      
+      h4("RStudio → GitHub → GitHub Actions"),
+      
+      hr(),
+      
+      h4("GitHub → Posit Connect Cloud → Utilisateur"),
+      
+      p("Développement, versionnement, validation
+      automatique et publication Cloud.")
+    ),
+    
+    card(
+      card_header("Monitoring des expérimentations"),
+      
+      uiOutput("kpi_monitoring"),
+      
+      DTOutput("table_monitoring")
+    )
+  ),
   
   nav_panel(
     "Accueil",
@@ -595,8 +685,99 @@ ui <- page_navbar(
 # 3. SERVEUR SHINY
 # ==========================================
 
-
 server <- function(input, output, session) {
+  output$kpi_monitoring <- renderUI({
+    
+    d <- resultats()
+    
+    req(nrow(d) > 0)
+    
+    valides <- tolower(
+      as.character(d$solution_valide)
+    ) %in% c("true", "1", "vrai")
+    
+    layout_columns(
+      
+      value_box(
+        title = "Exécutions mesurées",
+        value = nrow(d),
+        showcase = icon("chart-line"),
+        theme = "primary"
+      ),
+      
+      value_box(
+        title = "Solutions valides",
+        value = sum(valides),
+        showcase = icon("check-circle"),
+        theme = "success"
+      ),
+      
+      value_box(
+        title = "Taux de validité",
+        value = paste0(
+          round(mean(valides) * 100, 2),
+          "%"
+        ),
+        showcase = icon("shield-alt"),
+        theme = "success"
+      ),
+      
+      col_widths = c(4, 4, 4)
+    )
+  })
+  
+  
+  output$table_monitoring <- renderDT({
+    
+    d <- resultats()
+    
+    d$valide_monitoring <- tolower(
+      as.character(d$solution_valide)
+    ) %in% c("true", "1", "vrai")
+    
+    monitoring <- d |>
+      group_by(dataset, algorithme) |>
+      summarise(
+        
+        Executions = n(),
+        
+        Solutions_valides = sum(valide_monitoring),
+        
+        Taux_validite = mean(valide_monitoring) * 100,
+        
+        Temps_moyen = mean(temps_ms),
+        
+        Memoire_moyenne = mean(memoire_ko),
+        
+        .groups = "drop"
+      )
+    
+    datatable(
+      monitoring,
+      
+      rownames = FALSE,
+      
+      options = list(
+        pageLength = 9,
+        scrollX = TRUE
+      ),
+      
+      colnames = c(
+        "Dataset",
+        "Algorithme",
+        "Exécutions",
+        "Solutions valides",
+        "Validité (%)",
+        "Temps moyen (ms)",
+        "Mémoire tracée (Ko)"
+      )
+      
+    ) |>
+      formatRound(
+        columns = c(5, 6, 7),
+        digits = 3
+      )
+  })
   output$tableau_statistique_final <- renderDT({
     
     d <- resultats()

@@ -2685,11 +2685,14 @@
     ".dockerignore": {
       "checksum": "013d460f1e784fde5da2b5b947bd719d"
     },
+    ".github/workflows/ci.yml": {
+      "checksum": "a6fc236fedad88b023df575aad9c648b"
+    },
     ".gitignore": {
       "checksum": "10e5e40fd95050f636fa3c0d216ef12a"
     },
     "app.R": {
-      "checksum": "0b9f9bec75c8d1f191ebc1d49784cff9"
+      "checksum": "e5c419f64f3944cadbbc59c232b1b829"
     },
     "data/grand.csv": {
       "checksum": "44e0f4b0263b525962e81e69f2efb30e"
